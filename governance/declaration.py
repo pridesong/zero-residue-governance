@@ -47,6 +47,9 @@ def load_declaration(text: str) -> GovernanceDeclaration:
     if missing:
         raise DeclarationError(f"missing dimension(s): {sorted(missing)} — 最小权限：未声明即拒绝")
 
+    if obj.get("version", 1) != 1:
+        raise DeclarationError(f"unknown version: {obj.get('version')}")
+
     return GovernanceDeclaration(
         version=obj.get("version", 1),
         identity=obj.get("identity", {}),
