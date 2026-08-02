@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "identity": {
+    "allowed_principals": ["ci-runner"]
+  },
+  "scope": {
+    "allowed_eval_sets": ["internal-v1"],
+    "allowed_models": ["deepseek-v3.2", "deepseek-v4-flash"]
+  },
+  "data_boundary": {
+    "plaintext": ["eval-store"],
+    "cache_keys": "metadata-only",
+    "result_dest": ["results/", "store/"]
+  },
+  "audit": {
+    "chain": true
+  }
+}
